@@ -1,1 +1,8 @@
-/* Theme variables and tokens */
+:root {
+  --color-royal-navy: #071a33;
+  --color-deep-blue: #12365d;
+  --color-metallic-silver: #c5cad2;
+  --color-pearl-white: #f5f6f8;
+  --color-white: #ffffff;
+  --color-dark-text: #171c26;
+}
