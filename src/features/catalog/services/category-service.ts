@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Category } from "@/types/category";
 
@@ -33,43 +34,43 @@ export interface CategorizedCollections {
   error: string | null;
 }
 
-export async function getHomeCollections(): Promise<CategorizedCollections> {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("categories")
-      .select("id, name, slug, description, image_url, hair_group, created_at");
+export const getHomeCollections = cache(
+  async function getHomeCollections(): Promise<CategorizedCollections> {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("categories")
+        .select("id, name, slug, description, image_url, hair_group, created_at");
 
-    if (error) {
+      if (error) {
+        return {
+          singleDrawn: [],
+          doubleDrawn: [],
+          error: "Unable to load hair collections at the moment.",
+        };
+      }
+
+      const categories = (data ?? []) as Category[];
+      const singleDrawn = sortBySlugOrder(
+        categories.filter((category) => category.hair_group === "single_drawn"),
+        SINGLE_DRAWN_ORDER
+      );
+      const doubleDrawn = sortBySlugOrder(
+        categories.filter((category) => category.hair_group === "double_drawn"),
+        DOUBLE_DRAWN_ORDER
+      );
+
+      return {
+        singleDrawn,
+        doubleDrawn,
+        error: null,
+      };
+    } catch {
       return {
         singleDrawn: [],
         doubleDrawn: [],
-        error: "Unable to load hair collections at the moment.",
+        error: "Unable to connect to the collections service.",
       };
     }
-
-    const categories = (data ?? []) as Category[];
-
-    const singleDrawn = sortBySlugOrder(
-      categories.filter((c) => c.hair_group === "single_drawn"),
-      SINGLE_DRAWN_ORDER
-    );
-
-    const doubleDrawn = sortBySlugOrder(
-      categories.filter((c) => c.hair_group === "double_drawn"),
-      DOUBLE_DRAWN_ORDER
-    );
-
-    return {
-      singleDrawn,
-      doubleDrawn,
-      error: null,
-    };
-  } catch {
-    return {
-      singleDrawn: [],
-      doubleDrawn: [],
-      error: "Unable to connect to the collections service.",
-    };
   }
-}
+);

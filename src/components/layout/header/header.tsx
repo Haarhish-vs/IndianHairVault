@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, User } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/social-links/instagram-icon";
 import { useState } from "react";
 import { navigationConfig } from "@/config/navigation";
@@ -66,7 +66,7 @@ export function Header() {
             )}
           </nav>
 
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <a
               href={socialConfig.instagram.href}
               aria-label="Instagram (Placeholder)"
@@ -75,6 +75,14 @@ export function Header() {
             >
               <InstagramIcon className="h-4 w-4" />
             </a>
+            <Link
+              href="/admin/login"
+              aria-label="Admin Login"
+              title="Admin Login"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-silver/30 text-silver transition-colors hover:border-white hover:text-white"
+            >
+              <User className="h-4 w-4" />
+            </Link>
             <WhatsAppButton variant="silver" className="px-4 py-2 text-xs" />
           </div>
 

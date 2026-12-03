@@ -1,9 +1,7 @@
 export const socialConfig = {
   instagram: {
     label: "Instagram",
-    // Placeholder until official Instagram handle URL is provided
-    href: "#instagram-placeholder",
-    isPlaceholder: true,
+    href: "https://www.instagram.com/indianhairvault?jplx=NHZiOWtwM3k1aDVo&utm_source=qr",
   },
   whatsapp: {
     label: "WhatsApp",

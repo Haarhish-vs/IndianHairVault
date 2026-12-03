@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/social-links/instagram-icon";
 import { navigationConfig } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -60,7 +60,8 @@ export function Footer() {
               <li>
                 <a
                   href={socialConfig.instagram.href}
-                  title="Instagram link placeholder"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
                 >
                   <InstagramIcon className="h-4 w-4 text-silver" />
@@ -86,12 +87,6 @@ export function Footer() {
               Get in Touch
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm text-silver">
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-silver" />
-                <span title="Email placeholder until official address is provided">
-                  {siteConfig.contactEmailPlaceholder}
-                </span>
-              </li>
               {whatsappDisplay && (
                 <li>
                   <a
@@ -105,6 +100,13 @@ export function Footer() {
                   </a>
                 </li>
               )}
+              <li className="flex items-center gap-2.5">
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-silver"
+                  aria-hidden="true"
+                />
+                <span>Chennai, Kodambakkam</span>
+              </li>
             </ul>
           </div>
         </div>

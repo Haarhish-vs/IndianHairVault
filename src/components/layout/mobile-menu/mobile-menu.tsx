@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, User, X } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/social-links/instagram-icon";
 import { navigationConfig } from "@/config/navigation";
 import { socialConfig } from "@/config/social";
@@ -84,6 +84,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <InstagramIcon className="h-4 w-4" />
             <span>Instagram</span>
           </a>
+          <Link
+            href="/admin/login"
+            onClick={onClose}
+            className="inline-flex items-center gap-2.5 text-sm font-medium text-silver hover:text-white"
+          >
+            <User className="h-4 w-4" />
+            <span>Admin Login</span>
+          </Link>
           <WhatsAppButton variant="silver" className="w-full" />
         </div>
       </div>
