@@ -182,9 +182,6 @@ export default async function ProductDetailPage({
               <WhatsAppBookButton
                 hairGroupLabel={hairGroupLabel}
                 hairTypeName={category.name}
-                productName={product.name}
-                categorySlug={category.slug}
-                productSlug={product.slug}
                 label="Enquire Now"
                 className="w-full sm:w-auto sm:min-w-[220px]"
               />

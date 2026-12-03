@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-button/whatsapp-button";
 import { buildSampleBookingMessage } from "@/features/product-details/utils/booking-message";
 import { getWhatsAppUrl } from "@/lib/whatsapp/whatsapp-url";
@@ -7,9 +6,6 @@ import { cn } from "@/lib/utils/cn";
 interface WhatsAppBookButtonProps {
   hairGroupLabel: string;
   hairTypeName: string;
-  productName: string;
-  categorySlug: string;
-  productSlug: string;
   label?: string;
   className?: string;
 }
@@ -17,22 +13,12 @@ interface WhatsAppBookButtonProps {
 export function WhatsAppBookButton({
   hairGroupLabel,
   hairTypeName,
-  productName,
-  categorySlug,
-  productSlug,
   label = "Enquire Now",
   className,
 }: WhatsAppBookButtonProps) {
-  const productUrl =
-    categorySlug && productSlug
-      ? `${siteConfig.siteUrl.replace(/\/$/, "")}/collections/${categorySlug}/${productSlug}`
-      : undefined;
-
   const message = buildSampleBookingMessage({
     hairGroupLabel,
     hairTypeName,
-    productName,
-    productUrl,
   });
 
   const href = getWhatsAppUrl(message);

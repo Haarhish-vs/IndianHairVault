@@ -60,9 +60,6 @@ export function HairSampleCard({
           <WhatsAppBookButton
             hairGroupLabel={hairGroupLabel}
             hairTypeName={hairTypeName}
-            productName={product.name}
-            categorySlug={categorySlug}
-            productSlug={product.slug}
             label="Book Now"
             className="w-full py-2.5"
           />
